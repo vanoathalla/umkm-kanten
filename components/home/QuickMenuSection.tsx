@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Store, MapPin, Building2, PhoneCall, ArrowUpRight, Sparkles } from "lucide-react";
+import { Store, MapPin, Building2, PhoneCall, ArrowUpRight } from "lucide-react";
 
 const quickMenus = [
   {
@@ -56,15 +56,10 @@ const quickMenus = [
 
 export default function QuickMenuSection() {
   return (
-    <section className="relative z-20 -mt-12 sm:-mt-16 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      {/* Section Header for Mobile clarity */}
-      <div className="bg-white dark:bg-gray-900 rounded-3xl p-5 sm:p-8 shadow-xl border border-gray-100 dark:border-gray-800 backdrop-blur-lg">
+    <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div className="bg-white dark:bg-gray-900 rounded-3xl p-5 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-800">
         <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-100 dark:border-gray-800">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#011f6d]/5 dark:bg-white/10 text-[#011f6d] dark:text-[#ffaa4d] text-xs font-bold uppercase tracking-wider mb-1">
-              <Sparkles size={12} className="text-[#ffaa4d]" />
-              <span>Akses Cepat Menu</span>
-            </div>
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white" style={{ fontFamily: "var(--font-poppins)" }}>
               Menu Utama Portal Desa
             </h2>

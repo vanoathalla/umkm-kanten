@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase, type UMKMRow } from "@/lib/supabase";
-import { Plus, Pencil, Trash2, Store, AlertCircle } from "lucide-react";
+import { Plus, Pencil, Trash2, Store, Star, MapPin, Tag, AlertCircle } from "lucide-react";
 import AdminHeader from "@/components/AdminHeader";
 
 export default function AdminDashboard() {
@@ -45,17 +45,22 @@ export default function AdminDashboard() {
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           {[
-            { label: "Total UMKM",  value: umkmList.length,                                        icon: "🏪" },
-            { label: "Featured",    value: umkmList.filter(u => u.featured).length,                icon: "⭐" },
-            { label: "RT Terisi",   value: new Set(umkmList.map(u => u.rt)).size,                  icon: "📍" },
-            { label: "Kategori",    value: new Set(umkmList.map(u => u.kategori)).size,            icon: "🏷️" },
-          ].map(s => (
-            <div key={s.label} className="bg-white border border-gray-100 rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-shadow">
-              <p className="text-xl mb-1">{s.icon}</p>
-              <p className="text-2xl font-bold text-[#011f6d]">{s.value}</p>
-              <p className="text-xs text-gray-400 mt-0.5">{s.label}</p>
-            </div>
-          ))}
+            { label: "Total UMKM",  value: umkmList.length,                                        icon: Store,  color: "text-blue-600 bg-blue-50" },
+            { label: "Featured",    value: umkmList.filter(u => u.featured).length,                icon: Star,   color: "text-amber-500 bg-amber-50" },
+            { label: "RT Terisi",   value: new Set(umkmList.map(u => u.rt)).size,                  icon: MapPin, color: "text-emerald-600 bg-emerald-50" },
+            { label: "Kategori",    value: new Set(umkmList.map(u => u.kategori)).size,            icon: Tag,    color: "text-purple-600 bg-purple-50" },
+          ].map(s => {
+            const Icon = s.icon;
+            return (
+              <div key={s.label} className="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow">
+                <div className={`w-10 h-10 rounded-xl ${s.color} flex items-center justify-center mb-2`}>
+                  <Icon size={20} />
+                </div>
+                <p className="text-2xl font-bold text-[#011f6d]">{s.value}</p>
+                <p className="text-xs text-gray-400 mt-0.5">{s.label}</p>
+              </div>
+            );
+          })}
         </div>
 
         {/* Header list */}
