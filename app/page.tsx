@@ -1,4 +1,5 @@
 import HeroSection from "@/components/home/HeroSection";
+import QuickMenuSection from "@/components/home/QuickMenuSection";
 import StatsSection from "@/components/home/StatsSection";
 import SearchSection from "@/components/home/SearchSection";
 import AboutSection from "@/components/home/AboutSection";
@@ -27,6 +28,7 @@ export default function HomePage() {
       />
       {/* Hero is above-fold — render immediately */}
       <HeroSection />
+      <QuickMenuSection />
 
       {/* Everything below is deferred with content-visibility */}
       <div className="below-fold">

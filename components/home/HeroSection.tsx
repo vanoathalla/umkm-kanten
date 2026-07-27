@@ -4,7 +4,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#011f6d]">
+    <section className="relative min-h-[90vh] sm:min-h-screen pt-20 pb-20 sm:pb-28 flex items-center justify-center overflow-hidden bg-[#011f6d]">
 
       {/* Background photo - Persawahan Desa Kanten */}
       <div className="absolute inset-0 pointer-events-none z-0">
@@ -91,14 +91,14 @@ export default function HeroSection() {
 
         {/* Buttons */}
         <div
-          className="flex flex-col sm:flex-row gap-3 justify-center animate-fade-up"
+          className="grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-3 justify-center max-w-sm sm:max-w-none mx-auto animate-fade-up"
           style={{ animationDelay: "220ms", animationFillMode: "both" }}
         >
-          <Link href="/umkm" className="btn-gold text-base px-8 py-3.5">
-            Jelajahi UMKM
-            <ArrowRight size={18} aria-hidden="true" />
+          <Link href="/umkm" className="btn-gold text-xs sm:text-base px-3 sm:px-8 py-3 sm:py-3.5 justify-center text-center">
+            <span>Jelajahi UMKM</span>
+            <ArrowRight size={16} aria-hidden="true" className="shrink-0 hidden xs:inline-block" />
           </Link>
-          <Link href="/tentang" className="btn-outline-white text-base px-8 py-3.5">
+          <Link href="/tentang" className="btn-outline-white text-xs sm:text-base px-3 sm:px-8 py-3 sm:py-3.5 justify-center text-center">
             Tentang Desa
           </Link>
         </div>
