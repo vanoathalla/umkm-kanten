@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, Copyright, Code } from "lucide-react";
+import { MapPin, Copyright, Code } from "lucide-react";
 
 function IconInstagram({ size = 16 }: { size?: number }) {
   return (
@@ -35,7 +35,7 @@ export default function Footer() {
                 <p className="text-[#ffaa4d] text-xs">Direktori UMKM</p>
               </div>
             </div>
-            <p className="aksara text-[#ffaa4d]/50 text-base tracking-widest mb-3" aria-hidden="true">ꦱꦸꦩꦸꦂꦢꦺꦱꦏꦤ꧀ꦠꦺꦤ꧀</p>
+            <p className="aksara text-[#ffaa4d]/50 text-base tracking-widest mb-3" aria-hidden="true">ꦱꦸꦩꦸꦠꦺꦱꦏꦤ꧀ꦠꦺꦤ꧀</p>
             <p className="text-white/65 text-sm leading-relaxed mb-5 max-w-xs">
               Media promosi digital UMKM Desa Kanten, Kecamatan Imogiri, Kabupaten Bantul, D.I. Yogyakarta.
             </p>
@@ -70,35 +70,26 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-white text-sm font-semibold mb-4">Kontak Desa</p>
+            <p className="text-white text-sm font-semibold mb-4">Lokasi Desa</p>
             <address className="not-italic space-y-3 text-sm">
               <p className="flex items-start gap-2.5 text-white/65">
                 <MapPin size={14} className="text-[#ffaa4d] mt-0.5 shrink-0" aria-hidden="true" />
                 <span>Desa Kanten, Kec. Imogiri, Kab. Bantul, DIY 55782</span>
               </p>
-              <p className="flex items-center gap-2.5 text-white/65">
-                <Phone size={14} className="text-[#ffaa4d] shrink-0" aria-hidden="true" />
-                <a href="tel:+02741234567" className="hover:text-[#ffaa4d] transition-colors">(0274) 123456</a>
-              </p>
-              <p className="flex items-center gap-2.5 text-white/65">
-                <Mail size={14} className="text-[#ffaa4d] shrink-0" aria-hidden="true" />
-                <a href="mailto:desafkanten@gmail.com" className="hover:text-[#ffaa4d] transition-colors">desafkanten@gmail.com</a>
-              </p>
             </address>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/50">
-          <div className="flex items-center gap-1.5">
-            <Copyright size={11} aria-hidden="true" />
+        {/* Bottom bar - Clean responsive layout */}
+        <div className="border-t border-white/10 pt-6 flex flex-col items-center justify-center text-center gap-2.5 text-xs text-white/60">
+          <div className="flex items-center justify-center gap-1.5 flex-wrap">
+            <Copyright size={12} className="shrink-0 text-white/40" aria-hidden="true" />
             <span>2026 Direktori UMKM Desa Kanten. Hak cipta dilindungi.</span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <Code size={11} aria-hidden="true" />
+          <div className="flex items-center justify-center gap-1.5 flex-wrap text-white/70">
+            <Code size={12} className="shrink-0 text-[#ffaa4d]" aria-hidden="true" />
             <span>
-              Dikembangkan oleh R. Revano Athalla Kartika
-              {" "}— KKN UPN &quot;Veteran&quot; Yogyakarta Unit 84.038
+              Dikembangkan oleh <strong className="text-white font-semibold">R. Revano Athalla Kartika</strong> — KKN UPN &quot;Veteran&quot; Yogyakarta Unit 84.038
             </span>
           </div>
         </div>
