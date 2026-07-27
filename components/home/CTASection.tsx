@@ -26,15 +26,13 @@ export default function CTASection() {
             <Store size={18} aria-hidden="true" />
             Lihat Semua UMKM
           </Link>
-          <a
-            href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20mendaftarkan%20UMKM%20saya"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/kontak"
             className="inline-flex items-center justify-center gap-2 bg-[#ffaa4d] text-[#011f6d] font-bold px-8 py-3.5 rounded-xl hover:bg-[#ff9826] transition-all duration-200 hover:-translate-y-1 hover:shadow-xl text-sm"
           >
             <MessageCircle size={18} aria-hidden="true" />
-            Daftarkan UMKM
-          </a>
+            Informasi Lokasi
+          </Link>
         </div>
       </div>
     </section>
