@@ -3,7 +3,7 @@ import { MapPin } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[90vh] sm:min-h-screen pt-20 pb-20 sm:pb-28 flex items-center justify-center overflow-hidden bg-[#011f6d]">
+    <section className="relative min-h-screen min-h-[100dvh] pt-20 pb-16 flex items-center justify-center overflow-hidden bg-[#011f6d]">
 
       {/* Background photo - Persawahan Desa Kanten */}
       <div className="absolute inset-0 pointer-events-none z-0">
