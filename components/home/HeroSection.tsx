@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 export default function HeroSection() {
   return (
@@ -89,19 +88,7 @@ export default function HeroSection() {
           Temukan produk unggulan UMKM lokal, dukung ekonomi desa, dan wujudkan kemakmuran bersama.
         </p>
 
-        {/* Buttons */}
-        <div
-          className="grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-3 justify-center max-w-sm sm:max-w-none mx-auto animate-fade-up"
-          style={{ animationDelay: "220ms", animationFillMode: "both" }}
-        >
-          <Link href="/umkm" className="btn-gold text-xs sm:text-base px-3 sm:px-8 py-3 sm:py-3.5 justify-center text-center">
-            <span>Jelajahi UMKM</span>
-            <ArrowRight size={16} aria-hidden="true" className="shrink-0 hidden xs:inline-block" />
-          </Link>
-          <Link href="/tentang" className="btn-outline-white text-xs sm:text-base px-3 sm:px-8 py-3 sm:py-3.5 justify-center text-center">
-            Tentang Desa
-          </Link>
-        </div>
+
 
         {/* Stats mini bar */}
         <div

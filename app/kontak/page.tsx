@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock, MessageSquare, ArrowLeft, Send } from "lucide-react";
+import { MapPin, Building2, ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Kontak & Layanan | Direktori UMKM Desa Kanten",
-  description: "Hubungi tim pengelola atau admin Desa Kanten untuk informasi UMKM, pendaftaran usaha, dan bantuan lokasi.",
+  title: "Kontak & Lokasi | Direktori UMKM Desa Kanten",
+  description: "Informasi alamat balai desa dan lokasi peta Desa Kanten, Kecamatan Imogiri, Kabupaten Bantul.",
 };
 
 export default function KontakPage() {
@@ -25,73 +25,50 @@ export default function KontakPage() {
 
         {/* Page Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="section-label">Hubungi Kami</span>
+          <span className="section-label">Informasi Wilayah</span>
           <h1
             className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-1 mb-3"
             style={{ fontFamily: "var(--font-poppins)" }}
           >
-            Kontak & Informasi Desa Kanten
+            Kontak & Lokasi Desa Kanten
           </h1>
           <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
-            Punya pertanyaan mengenai produk UMKM, lokasi usaha, atau pendaftaran usaha baru? Kami siap membantu Anda.
+            Informasi alamat balai desa dan lokasi geografis Desa Kanten, Kecamatan Imogiri, Kabupaten Bantul.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
+        {/* Info Cards Grid */}
+        <div className="grid md:grid-cols-2 gap-6 mb-12">
           
-          {/* Card 1: WhatsApp */}
-          <a
-            href="https://wa.me/628123456789"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-6 shadow-xs hover:shadow-md hover:border-emerald-500 transition-all duration-300 flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <MessageSquare size={24} />
-              </div>
-              <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-1">WhatsApp Admin</h3>
-              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
-                Layanan pesan cepat untuk informasi UMKM & konsultasi usaha.
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:underline">
-              Chat Sekarang &rarr;
-            </span>
-          </a>
-
-          {/* Card 2: Lokasi */}
+          {/* Card 1: Lokasi Balai Desa */}
           <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
             <div>
               <div className="w-12 h-12 rounded-xl bg-[#011f6d]/10 dark:bg-[#ffaa4d]/10 text-[#011f6d] dark:text-[#ffaa4d] flex items-center justify-center mb-4">
                 <MapPin size={24} />
               </div>
-              <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-1">Alamat Balai Desa</h3>
-              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                Desa Kanten, Kecamatan Imogiri, Kabupaten Bantul, D.I. Yogyakarta 55782
+              <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-2">Alamat Balai Desa</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+                Desa Kanten, Kalurahan Imogiri, Kecamatan Imogiri, Kabupaten Bantul, D.I. Yogyakarta 55782
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-800 text-[11px] text-gray-400">
-              Kec. Imogiri, Kab. Bantul
+            <div className="pt-3 border-t border-gray-100 dark:border-gray-800 text-xs font-medium text-[#011f6d] dark:text-[#ffaa4d]">
+              Kecamatan Imogiri, Kabupaten Bantul
             </div>
           </div>
 
-          {/* Card 3: Jam Layanan */}
+          {/* Card 2: Layanan Direktori */}
           <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
             <div>
               <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
-                <Clock size={24} />
+                <Building2 size={24} />
               </div>
-              <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-1">Jam Operasional</h3>
-              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-2">
-                Senin - Jumat: 08:00 - 15:00 WIB
-              </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                Sabtu - Minggu: Layanan Online WhatsApp
+              <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-2">Portal Direktori UMKM</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+                Website ini difungsikan sebagai katalog promosi digital potensi produk dan jasa UMKM lokal warga Desa Kanten.
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-800 text-[11px] text-gray-400">
-              Respon pesan maks. 24 jam
+            <div className="pt-3 border-t border-gray-100 dark:border-gray-800 text-xs font-medium text-amber-600 dark:text-amber-400">
+              Pengembangan Komunitas Desa Kanten
             </div>
           </div>
 
@@ -100,7 +77,7 @@ export default function KontakPage() {
         {/* Interactive Map Embed */}
         <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4" style={{ fontFamily: "var(--font-poppins)" }}>
-            Lokasi Desa Kanten di Google Maps
+            Peta Lokasi Desa Kanten di Google Maps
           </h2>
           <div className="rounded-2xl overflow-hidden h-72 sm:h-96 bg-gray-100 dark:bg-gray-800">
             <iframe
