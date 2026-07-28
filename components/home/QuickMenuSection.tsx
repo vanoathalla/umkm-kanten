@@ -1,14 +1,16 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Store, MapPin, Building2, PhoneCall, ArrowUpRight } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 
-const quickMenus = [
+const baseMenus = [
   {
     href: "/umkm",
     title: "Daftar UMKM",
     subtitle: "Katalog Produk & Jasa",
-    badge: "21+ Usaha",
+    badge: "… Usaha",
     description: "Temukan ragam kuliner, kerajinan, & usaha lokal Kanten",
     icon: Store,
     gradient: "from-amber-500/20 via-[#ffaa4d]/10 to-transparent",
@@ -55,6 +57,24 @@ const quickMenus = [
 ];
 
 export default function QuickMenuSection() {
+  const [umkmCount, setUmkmCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    supabase
+      .from("umkm")
+      .select("id", { count: "exact", head: true })
+      .then(({ count }) => {
+        if (count !== null) setUmkmCount(count);
+      });
+  }, []);
+
+  // Build menus with live badge
+  const quickMenus = baseMenus.map((m) =>
+    m.href === "/umkm" && umkmCount !== null
+      ? { ...m, badge: `${umkmCount} Usaha` }
+      : m
+  );
+
   return (
     <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="bg-white dark:bg-gray-900 rounded-3xl p-5 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-800">
@@ -122,3 +142,4 @@ export default function QuickMenuSection() {
     </section>
   );
 }
+

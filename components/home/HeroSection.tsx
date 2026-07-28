@@ -1,7 +1,27 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 
 export default function HeroSection() {
+  const [stats, setStats] = useState({ total: 0, rt: 0, kategori: 0 });
+
+  useEffect(() => {
+    supabase
+      .from("umkm")
+      .select("rt, kategori")
+      .then(({ data }) => {
+        if (!data) return;
+        setStats({
+          total: data.length,
+          rt: new Set(data.map((d) => d.rt)).size,
+          kategori: new Set(data.map((d) => d.kategori)).size,
+        });
+      });
+  }, []);
+
   return (
     <section className="relative min-h-screen min-h-[100dvh] pt-20 pb-16 flex items-center justify-center overflow-hidden bg-[#011f6d]">
 
@@ -96,9 +116,9 @@ export default function HeroSection() {
           style={{ animationDelay: "350ms", animationFillMode: "both" }}
         >
           {[
-            { num: "21+", label: "UMKM Aktif" },
-            { num: "5",   label: "RT" },
-            { num: "7",   label: "Kategori" },
+            { num: stats.total, label: "UMKM Aktif" },
+            { num: stats.rt,    label: "RT" },
+            { num: stats.kategori, label: "Kategori" },
           ].map((s) => (
             <div key={s.label} className="text-center">
               <p className="text-2xl font-bold text-[#ffaa4d]" style={{ fontFamily: "var(--font-poppins)" }}>
@@ -119,3 +139,4 @@ export default function HeroSection() {
     </section>
   );
 }
+
