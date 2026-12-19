@@ -1,8 +1,7 @@
 "use client";
-import { supabase } from "@/lib/supabase";
 import { Store, Tag, MapPin, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { kategoriList } from "@/data/umkm";
+import { kategoriList, umkmData } from "@/data/umkm";
 
 function useCountUp(target: number, duration = 1400) {
   const [count, setCount] = useState(0);
@@ -64,17 +63,8 @@ function StatCard({
 }
 
 export default function StatsSection() {
-  const [totalUMKM, setTotalUMKM] = useState(0);
+  const totalUMKM = umkmData.length;
   const kategoriCount = kategoriList.filter((k) => k !== "Semua").length;
-
-  useEffect(() => {
-    supabase
-      .from("umkm")
-      .select("id", { count: "exact", head: true })
-      .then(({ count }) => {
-        if (count !== null) setTotalUMKM(count);
-      });
-  }, []);
 
   return (
     <section className="py-16 bg-gray-50 dark:bg-gray-900">

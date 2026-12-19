@@ -1,36 +1,21 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { supabase, type UMKMRow } from "@/lib/supabase";
+import { umkmData, type UMKM } from "@/data/umkm";
 import { Plus, Pencil, Trash2, Store, Star, MapPin, Tag, AlertCircle } from "lucide-react";
 import AdminHeader from "@/components/AdminHeader";
 
 export default function AdminDashboard() {
-  const [umkmList, setUmkmList] = useState<UMKMRow[]>([]);
-  const [loading, setLoading]   = useState(true);
-  const [error, setError]       = useState("");
-  const [deleting, setDeleting] = useState<string | null>(null);
+  const [umkmList] = useState<UMKM[]>(umkmData);
+  const loading = false;
+  const [notice, setNotice] = useState("");
 
-  const fetchData = async () => {
-    setLoading(true);
-    setError("");
-    const { data, error } = await supabase
-      .from("umkm")
-      .select("*")
-      .order("created_at", { ascending: false });
-    if (error) setError(error.message);
-    else setUmkmList(data || []);
-    setLoading(false);
+  const fetchData = () => {
+    setNotice("Website berjalan dalam mode statis (data/umkm.ts).");
   };
 
-  useEffect(() => { fetchData(); }, []);
-
-  const handleDelete = async (id: string, nama: string) => {
-    if (!confirm(`Hapus "${nama}"? Aksi ini tidak bisa dibatalkan.`)) return;
-    setDeleting(id);
-    await supabase.from("umkm").delete().eq("id", id);
-    setDeleting(null);
-    fetchData();
+  const handleDelete = (_id: string, nama: string) => {
+    setNotice(`Mode statis aktif: "${nama}" tidak dapat dihapus dari dashboard. Edit langsung file data/umkm.ts.`);
   };
 
   return (
@@ -74,10 +59,10 @@ export default function AdminDashboard() {
           </Link>
         </div>
 
-        {/* Error */}
-        {error && (
-          <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 mb-4 text-sm">
-            <AlertCircle size={15} /> {error}
+        {/* Notice */}
+        {notice && (
+          <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-4 py-3 mb-4 text-sm">
+            <AlertCircle size={15} /> {notice}
           </div>
         )}
 
@@ -133,8 +118,7 @@ export default function AdminDashboard() {
                         </Link>
                         <button
                           onClick={() => handleDelete(u.id, u.nama)}
-                          disabled={deleting === u.id}
-                          className="w-8 h-8 flex items-center justify-center rounded-lg bg-red-50 hover:bg-red-500 text-red-500 hover:text-white transition disabled:opacity-50"
+                          className="w-8 h-8 flex items-center justify-center rounded-lg bg-red-50 hover:bg-red-500 text-red-500 hover:text-white transition"
                           title="Hapus"
                         >
                           <Trash2 size={13} />

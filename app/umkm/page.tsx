@@ -1,64 +1,28 @@
 "use client";
-import { useState, useEffect, useMemo, Suspense } from "react";
+import { useState, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { rtList } from "@/data/umkm";
-import { supabase } from "@/lib/supabase";
+import { rtList, umkmData } from "@/data/umkm";
 import type { UMKM } from "@/data/umkm";
 import UMKMCard from "@/components/UMKMCard";
 import SearchFilter from "@/components/SearchFilter";
 import SkeletonCard from "@/components/SkeletonCard";
 import { Store, SlidersHorizontal } from "lucide-react";
 
+const sortedUmkmData: UMKM[] = [...umkmData].sort((a, b) => {
+  const scoreOf = (u: UMKM) =>
+    (u.cover ? 2 : 0) + (u.logo ? 1 : 0) + (u.whatsapp ? 1 : 0);
+  return scoreOf(b) - scoreOf(a);
+});
+
 function UMKMListContent() {
   const searchParams = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") || "");
   const [kategori, setKategori] = useState(searchParams.get("kategori") || "Semua");
   const [rt, setRt] = useState("Semua RT");
-  const [loading, setLoading] = useState(true);
-  const [umkmData, setUmkmData] = useState<UMKM[]>([]);
-
-  useEffect(() => {
-    supabase
-      .from('umkm')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .then(({ data, error }) => {
-        if (error) {
-          console.error(error);
-        } else if (data) {
-          const transformed = data.map((row) => ({
-            id: row.id,
-            nama: row.nama,
-            logo: (row as any).logo ?? '',
-            cover: (row as any).cover ?? '',
-            kategori: row.kategori,
-            deskripsi: row.deskripsi,
-            sejarah: (row as any).sejarah ?? '',
-            alamat: row.alamat,
-            rt: row.rt,
-            maps: (row as any).maps ?? '',
-            whatsapp: (row as any).whatsapp ?? '',
-            jamOperasional: (row as any).jam_operasional ?? '',
-            website: (row as any).website ?? '',
-            featured: (row as any).featured ?? false,
-            galeri: (row as any).galeri ?? [],
-          })) as unknown as UMKM[];
-
-          // Sort: data lengkap (ada foto + whatsapp) dulu
-          transformed.sort((a, b) => {
-            const scoreOf = (u: UMKM) =>
-              (u.cover ? 2 : 0) + (u.logo ? 1 : 0) + (u.whatsapp ? 1 : 0);
-            return scoreOf(b) - scoreOf(a);
-          });
-
-          setUmkmData(transformed);
-        }
-        setLoading(false);
-      });
-  }, []);
+  const loading = false;
 
   const filtered = useMemo(() => {
-    return umkmData.filter((u) => {
+    return sortedUmkmData.filter((u) => {
       const q = query.toLowerCase();
       const matchQuery =
         q === "" ||
@@ -68,7 +32,7 @@ function UMKMListContent() {
       const matchRt = rt === "Semua RT" || u.rt === rt;
       return matchQuery && matchKategori && matchRt;
     });
-  }, [query, kategori, rt, umkmData]);
+  }, [query, kategori, rt]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

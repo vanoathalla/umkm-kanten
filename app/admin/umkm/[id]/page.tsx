@@ -1,8 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, use } from "react";
-import { useRouter } from "next/navigation";
-import { supabase, type UMKMRow } from "@/lib/supabase";
-import { uploadImage } from "@/lib/upload";
+import { umkmData, type UMKM } from "@/data/umkm";
 import { Save, Loader2, ImageIcon, X, Upload, Plus } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -11,7 +9,7 @@ import AdminHeader from "@/components/AdminHeader";
 const kategoriList = ["Makanan", "Minuman", "Kerajinan", "Fashion", "Pertanian", "Jasa", "Lainnya"];
 const rtList = ["RT 01", "RT 02", "RT 03", "RT 04", "RT 05"];
 
-type FormData = Omit<UMKMRow, "created_at" | "produk"> & {
+type FormData = UMKM & {
   instagram: string;
   facebook: string;
   shopee: string;
@@ -71,18 +69,9 @@ function ImageUploadField({
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setUploading(true);
-    setUploadError("");
-    try {
-      const url = await uploadImage(file, uploadFolder);
-      onChange(url);
-    } catch (err: unknown) {
-      setUploadError(err instanceof Error ? err.message : "Upload gagal");
-    } finally {
-      setUploading(false);
-      // reset input so same file can be re-selected
-      if (fileRef.current) fileRef.current.value = "";
-    }
+    setUploading(false);
+    setUploadError("Mode statis aktif: upload dinonaktifkan. Taruh file di public/umkm/ dan update data/umkm.ts.");
+    if (fileRef.current) fileRef.current.value = "";
   };
 
   return (
@@ -181,17 +170,9 @@ function GaleriField({
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
     if (!files.length) return;
-    setUploading(true);
-    setUploadError("");
-    try {
-      const urls = await Promise.all(files.map(f => uploadImage(f, "galeri")));
-      onChange([...items, ...urls]);
-    } catch (err: unknown) {
-      setUploadError(err instanceof Error ? err.message : "Upload gagal");
-    } finally {
-      setUploading(false);
-      if (fileRef.current) fileRef.current.value = "";
-    }
+    setUploading(false);
+    setUploadError("Mode statis aktif: upload dinonaktifkan. Taruh file di public/umkm/ dan update data/umkm.ts.");
+    if (fileRef.current) fileRef.current.value = "";
   };
 
   const updateItem = (i: number, val: string) => {
@@ -276,42 +257,27 @@ function GaleriField({
 export default function UMKMFormPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const isNew = id === "baru";
-  const router = useRouter();
 
   const [form, setForm]       = useState<FormData>(emptyForm);
   const [loading, setLoading] = useState(!isNew);
-  const [saving, setSaving]   = useState(false);
+  const [saving]              = useState(false);
   const [error, setError]     = useState("");
-  const [success, setSuccess] = useState(false);
+  const [success]             = useState(false);
 
   useEffect(() => {
     if (isNew) return;
-    setLoading(true);
-    supabase.from("umkm").select("*").eq("id", id).single().then(({ data, error }) => {
-      if (data && !error) {
-        setForm({
-          id:             data.id ?? "",
-          nama:           data.nama ?? "",
-          logo:           (data as any).logo ?? "",
-          cover:          (data as any).cover ?? "",
-          kategori:       data.kategori ?? "Makanan",
-          deskripsi:      data.deskripsi ?? "",
-          sejarah:        (data as any).sejarah ?? "",
-          alamat:         data.alamat ?? "",
-          rt:             data.rt ?? "RT 01",
-          maps:           (data as any).maps ?? "",
-          whatsapp:       (data as any).whatsapp ?? "",
-          instagram:      (data as any).instagram ?? "",
-          facebook:       (data as any).facebook ?? "",
-          shopee:         (data as any).shopee ?? "",
-          tokopedia:      (data as any).tokopedia ?? "",
-          jamOperasional: (data as any).jam_operasional ?? "",
-          featured:       (data as any).featured ?? false,
-          galeri:         Array.isArray((data as any).galeri) ? (data as any).galeri : [],
-        });
-      }
-      setLoading(false);
-    });
+    const found = umkmData.find((u) => u.id === id);
+    if (found) {
+      setForm({
+        ...found,
+        instagram: found.instagram ?? "",
+        facebook: found.facebook ?? "",
+        shopee: found.shopee ?? "",
+        tokopedia: found.tokopedia ?? "",
+        jamOperasional: found.jamOperasional ?? "",
+      });
+    }
+    setLoading(false);
   }, [id, isNew]);
 
   const set = (key: keyof FormData, val: unknown) =>
@@ -319,24 +285,7 @@ export default function UMKMFormPage({ params }: { params: Promise<{ id: string 
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSaving(true);
-    setError("");
-
-    const { jamOperasional, ...rest } = form;
-    const payload = {
-      ...rest,
-      id: form.id.trim() || form.nama.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, ""),
-      jam_operasional: jamOperasional,
-    };
-
-    const { error: dbError } = isNew
-      ? await supabase.from("umkm").insert(payload)
-      : await supabase.from("umkm").update(payload).eq("id", id);
-
-    setSaving(false);
-    if (dbError) { setError(dbError.message); return; }
-    setSuccess(true);
-    setTimeout(() => router.push("/admin"), 1200);
+    setError("Mode statis aktif: perubahan tidak disimpan ke database. Edit langsung file data/umkm.ts.");
   };
 
   if (loading) return (

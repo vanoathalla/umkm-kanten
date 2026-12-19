@@ -1,6 +1,6 @@
 "use client";
 import { MapPin } from "lucide-react";
-import { supabase } from "@/lib/supabase";
+import { umkmData } from "@/data/umkm";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -23,18 +23,11 @@ type UMKMItem = { id: string; nama: string; rt: string };
 export default function MapOverview() {
   const { ref, inView } = useInView();
   const { ref: mapRef, inView: mapInView } = useInView(0.05);
-  const [umkmList, setUmkmList] = useState<UMKMItem[]>([]);
-
-  useEffect(() => {
-    supabase
-      .from("umkm")
-      .select("id, nama, rt")
-      .order("created_at", { ascending: false })
-      .limit(6)
-      .then(({ data }) => {
-        if (data) setUmkmList(data as UMKMItem[]);
-      });
-  }, []);
+  const umkmList: UMKMItem[] = umkmData.slice(0, 6).map((u) => ({
+    id: u.id,
+    nama: u.nama,
+    rt: u.rt,
+  }));
 
   return (
     <section className="py-24 bg-gray-50 dark:bg-gray-900">

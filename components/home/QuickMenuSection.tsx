@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Store, MapPin, Building2, PhoneCall, ArrowUpRight } from "lucide-react";
-import { supabase } from "@/lib/supabase";
+import { umkmData } from "@/data/umkm";
 
 const baseMenus = [
   {
@@ -57,20 +56,11 @@ const baseMenus = [
 ];
 
 export default function QuickMenuSection() {
-  const [umkmCount, setUmkmCount] = useState<number | null>(null);
-
-  useEffect(() => {
-    supabase
-      .from("umkm")
-      .select("id", { count: "exact", head: true })
-      .then(({ count }) => {
-        if (count !== null) setUmkmCount(count);
-      });
-  }, []);
+  const umkmCount = umkmData.length;
 
   // Build menus with live badge
   const quickMenus = baseMenus.map((m) =>
-    m.href === "/umkm" && umkmCount !== null
+    m.href === "/umkm"
       ? { ...m, badge: `${umkmCount} Usaha` }
       : m
   );

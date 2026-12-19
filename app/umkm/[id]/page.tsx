@@ -1,34 +1,10 @@
-import { supabase } from "@/lib/supabase";
 import { notFound } from "next/navigation";
 import UMKMDetailClient from "./UMKMDetailClient";
 import type { Metadata } from "next";
-import type { UMKM } from "@/data/umkm";
+import { umkmData } from "@/data/umkm";
 
-export const dynamic = "force-dynamic";
-
-// Map a raw Supabase row to the UMKM interface
-function rowToUMKM(row: Record<string, unknown>): UMKM {
-  return {
-    id:             String(row.id ?? ""),
-    nama:           String(row.nama ?? ""),
-    logo:           String(row.logo ?? ""),
-    cover:          String(row.cover ?? ""),
-    kategori:       String(row.kategori ?? ""),
-    deskripsi:      String(row.deskripsi ?? ""),
-    sejarah:        String(row.sejarah ?? ""),
-    alamat:         String(row.alamat ?? ""),
-    rt:             String(row.rt ?? ""),
-    maps:           String(row.maps ?? ""),
-    whatsapp:       String(row.whatsapp ?? ""),
-    instagram:      row.instagram ? String(row.instagram) : undefined,
-    facebook:       row.facebook  ? String(row.facebook)  : undefined,
-    shopee:         row.shopee    ? String(row.shopee)    : undefined,
-    tokopedia:      row.tokopedia ? String(row.tokopedia) : undefined,
-    jamOperasional: String(row.jam_operasional ?? ""),
-    website:        row.website   ? String(row.website)   : undefined,
-    featured:       Boolean(row.featured ?? false),
-    galeri:         Array.isArray(row.galeri) ? row.galeri : [],
-  };
+export function generateStaticParams() {
+  return umkmData.map((u) => ({ id: u.id }));
 }
 
 export async function generateMetadata({
@@ -37,9 +13,8 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const { data } = await supabase.from("umkm").select("*").eq("id", id).single();
-  if (!data) return { title: "UMKM tidak ditemukan" };
-  const umkm = rowToUMKM(data as Record<string, unknown>);
+  const umkm = umkmData.find((u) => u.id === id);
+  if (!umkm) return { title: "UMKM tidak ditemukan" };
   return {
     title:       `${umkm.nama} | UMKM Desa Kanten`,
     description: umkm.deskripsi,
@@ -58,29 +33,17 @@ export default async function UMKMDetailPage({
 }) {
   const { id } = await params;
 
-  const { data, error } = await supabase.from("umkm").select("*").eq("id", id).single();
-  if (!data || error) notFound();
+  const umkm = umkmData.find((u) => u.id === id);
+  if (!umkm) notFound();
 
-  const umkm = rowToUMKM(data as Record<string, unknown>);
-
-  // Fetch related UMKM: same kategori, exclude current
-  const { data: relatedRaw } = await supabase
-    .from("umkm")
-    .select("*")
-    .eq("kategori", umkm.kategori)
-    .neq("id", id)
-    .limit(4);
-
-  let related = (relatedRaw ?? []).map((r) => rowToUMKM(r as Record<string, unknown>));
+  // Related UMKM: same kategori, exclude current
+  let related = umkmData
+    .filter((u) => u.kategori === umkm.kategori && u.id !== id)
+    .slice(0, 4);
 
   // Fallback: if less than 3 related, fill with other UMKM
   if (related.length < 3) {
-    const { data: othersRaw } = await supabase
-      .from("umkm")
-      .select("*")
-      .neq("id", id)
-      .limit(4);
-    related = (othersRaw ?? []).map((r) => rowToUMKM(r as Record<string, unknown>));
+    related = umkmData.filter((u) => u.id !== id).slice(0, 4);
   }
 
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://umkmkanten.com";
